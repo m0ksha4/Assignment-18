@@ -8,3 +8,9 @@ export interface CreateCommentDTO{
         //postId: params / mandatory
         //parentId: params / optional
 }
+export interface UpdateCommentDTO{
+    content?:string
+    attachment?:string
+    mentions:Types.ObjectId[]
+ 
+}

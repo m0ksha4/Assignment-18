@@ -10,6 +10,7 @@ export interface LoginDOT{
 email:string,
 phoneNumber?:string
 password:string,
+FCM?:string
 }
 export interface ForgetPasswordDOT{
 email:string,
@@ -28,4 +29,7 @@ email:string
 }
 export interface SendOtpDTO{
     email:string
+}
+export interface Logout{
+    
 }

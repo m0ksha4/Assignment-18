@@ -1,14 +1,21 @@
-import { BadRequestExcepation, compaer, ConflictExcepation, generateOTP, hash, NotFoundExcepation, sendEmail, UnAutorizedExcepation } from "../../common";
+import { email } from "zod";
+import { BadRequestExcepation, compaer, ConflictExcepation, generateAccessToken, generateOTP, generateRefreshToken, hash, NotFoundExcepation, sendEmail, UnAutorizedExcepation } from "../../common";
+import { IMailProvider } from "../../common/email/mail.interface";
+import { nodemailerProvider } from "../../common/email/nodemailer/init";
 import { decryption, encryption } from "../../common/utils/crypto.utils";
-import { UserRepository } from "../../DB/models/user/user.repository";
+import { userRepo, UserRepository } from "../../DB/models/user/user.repository";
 import { redisClient } from "../../DB/redis.connect";
 import { deleteFromCache, getFromCache, setIntoCache } from "../../DB/redis.service";
 import { LoginDOT, ResetPasswordDOT, SendOtpDTO, SignupDTO, VerifyAccountDTO } from "./auth.dto";
+import { ICacheProvider } from "../../common/cache/cache.interface";
+import { redisCacheProvider } from "../../common/cache/redis/init";
 //single tone
 class AuthService{
-    private userRepository : UserRepository
-    constructor(){
-        this.userRepository = new UserRepository()
+   
+    constructor( 
+    private userRepository : UserRepository,
+    private mailProvider:IMailProvider,
+  private cacheProvider:ICacheProvider){
     }
    async signup (signupDTO:SignupDTO){
     //check userExists
@@ -23,10 +30,7 @@ class AuthService{
     //send OTP
       const otp = generateOTP()
     //send Email
-      await sendEmail({
-        to:signupDTO.email,
-        subject:"confirm email",
-        html:`<p> your otp to verify account is ${otp}</p>`})
+    await this.mailProvider.send(signupDTO.email,"confirm email",`<p> your otp to verify account is ${otp}</p>`)
     //save otp in cash
      await setIntoCache(`${signupDTO.email}:otp`,otp,3*60)
     // create user into redis
@@ -68,10 +72,8 @@ class AuthService{
         }
         //genreate new otp 
         const otp = generateOTP();
-        await sendEmail({
-        to:sendOtpDTo.email,
-        subject:" r-send otp",
-        html:`<p>your otp is ${otp}</p>`})
+       //send mail
+        await this.mailProvider.send(sendOtpDTo.email,"confirm email",`<p> your otp to verify account is ${otp}</p>`)
         //save in cache
         await setIntoCache(`${sendOtpDTo.email}:otp`,otp,3*60)
     }
@@ -99,7 +101,18 @@ class AuthService{
           if(!match){throw new UnAutorizedExcepation('Invalid credentials')}
           
           userExist.phoneNumber=decryption(userExist.phoneNumber as string)
-          return userExist
+           const accessToken =  generateAccessToken({email:loginDOT.email,sub:userExist._id.toString()})
+           const refresgToken =  generateRefreshToken({email:loginDOT.email,sub:userExist._id.toString()})
+           if(loginDOT.FCM){
+          await  this.cacheProvider.addToSet(`${userExist._id.toString()}FCM`,loginDOT.FCM)
+           }
+           return{accessToken,refresgToken}
+    }
+    /**
+     * @param userId from accessToken
+     * @param fcm from FE */
+    async logout(userId:string,fcm:string){
+      await this.cacheProvider.rmSet(`${userId}FCM`,fcm)
     }
 }
-export default new AuthService()
+export default new AuthService(userRepo,nodemailerProvider,redisCacheProvider)

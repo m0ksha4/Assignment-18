@@ -353,6 +353,166 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "updateComment",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"content\":\"very good\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:3000/comment/69ea76386bb8565eace1b57e",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "3000",
+              "path": [
+                "comment",
+                "69ea76386bb8565eace1b57e"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "request",
+      "item": [
+        {
+          "name": "sendRequest",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:3000/request/69e9023a83d68ae48edfca18",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "3000",
+              "path": [
+                "request",
+                "69e9023a83d68ae48edfca18"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "acceptRequest",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:3000/request/accept/69f4a446539378f60a8a3a47",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "3000",
+              "path": [
+                "request",
+                "accept",
+                "69f4a446539378f60a8a3a47"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "declineRequest",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:3000/request/decline/69f50d2f5a96a09de27b7ae3",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "3000",
+              "path": [
+                "request",
+                "decline",
+                "69f50d2f5a96a09de27b7ae3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "remove",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:3000/request/remove/69e3e918d5ed872351ddc326",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "3000",
+              "path": [
+                "request",
+                "remove",
+                "69e3e918d5ed872351ddc326"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "block",
+      "item": [
+        {
+          "name": "blockUser",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:3000/block/69e3e918d5ed872351ddc326",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "3000",
+              "path": [
+                "block",
+                "69e3e918d5ed872351ddc326"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     }

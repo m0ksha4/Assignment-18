@@ -1,6 +1,6 @@
 import { Types } from "mongoose";
 import { CommentRepository } from "../../DB/models/comment/comment.repository";
-import { CreateCommentDTO } from "./comment.dto";
+import { CreateCommentDTO, UpdateCommentDTO } from "./comment.dto";
 import { PostRepository } from "../../DB/models/post/post.repository";
 import { IPost, NotFoundExcepation, UnAutorizedExcepation } from "../../common";
 
@@ -53,6 +53,20 @@ export class CreateComment {
        
        //delet comment
         await this.commentRepository.delete({_id:id})
+    }
+    async updateComment(updateCommentDTO:UpdateCommentDTO,id:Types.ObjectId,userId:Types.ObjectId,){
+     //check if commentExist
+       const commentExist = await this.commentRepository.getOne({_id:id})
+       if(!commentExist){throw new NotFoundExcepation("comment not found")}
+       //commentAuthor > comment.userId
+       let commentAuthor = commentExist.userId .toString()
+       if(commentAuthor !== userId.toString()){
+  throw new UnAutorizedExcepation("you are not allowed to update this comment")
+       }
+       // update comment
+       const newData= await this.commentRepository.updateOne({_id:id},{...updateCommentDTO})
+       
+       return newData
     }
 }
 

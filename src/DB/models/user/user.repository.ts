@@ -7,3 +7,4 @@ constructor(){
     super(User)
 }
 }
+export const userRepo=new UserRepository()

@@ -3,6 +3,7 @@ import commentService from "./comment.service";
 import { Types } from "mongoose";
 import { addReaction } from "../../common";
 import { commentRepo } from "../../DB/models/comment/comment.repository";
+import { success } from "zod";
 
 
 const router = Router({mergeParams:true})
@@ -44,5 +45,15 @@ router.post("{/:parentId}",async (
         new Types.ObjectId(req.params.id as string),
       new Types.ObjectId("69e3e918d5ed872351ddc326"))
         return res.sendStatus(204)
+    })
+  router.patch("/:id",async (
+    req:Request,
+    res:Response,
+    next:NextFunction)=>{
+      const newComment = await commentService.updateComment(
+        req.body,
+        new Types.ObjectId(req.params.id as string),
+      new Types.ObjectId("69e3e918d5ed872351ddc326"))
+        return res.status(200).json({success:true,data:{newComment}})
     })
 export default router

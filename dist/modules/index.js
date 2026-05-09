@@ -1,0 +1,16 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.blockRouter = exports.requestRouter = exports.commentRouter = exports.postRouter = exports.authRouter = void 0;
+var auth_controller_1 = require("./auth/auth.controller");
+Object.defineProperty(exports, "authRouter", { enumerable: true, get: function () { return __importDefault(auth_controller_1).default; } });
+var post_controller_1 = require("./post/post.controller");
+Object.defineProperty(exports, "postRouter", { enumerable: true, get: function () { return __importDefault(post_controller_1).default; } });
+var comment_controller_1 = require("./comment/comment.controller");
+Object.defineProperty(exports, "commentRouter", { enumerable: true, get: function () { return __importDefault(comment_controller_1).default; } });
+var request_controller_1 = require("./request/request.controller");
+Object.defineProperty(exports, "requestRouter", { enumerable: true, get: function () { return __importDefault(request_controller_1).default; } });
+var block_controller_1 = require("./block/block.controller");
+Object.defineProperty(exports, "blockRouter", { enumerable: true, get: function () { return __importDefault(block_controller_1).default; } });

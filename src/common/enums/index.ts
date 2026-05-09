@@ -26,3 +26,11 @@ export enum ON_MODEL{
     Real="Real",
     Story="Story"
 }
+export enum SYS_USER_REALATION {
+  FRIEND = "friend",
+  FAMILY = "family",
+  WORK = "work",
+  STUDY = "study",
+  PARTNER = "partner",
+  OTHER = "other",
+}
